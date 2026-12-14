@@ -13,10 +13,10 @@ export function HeroStory() {
     <ScrollStory
       story={HOME_STORY}
       ariaLabel="Introducción"
-      eyebrow={<>{site.name} — Estudio de producto digital</>}
+      eyebrow={<>Automatización con IA y software a medida</>}
       title={
         <>
-          Convertimos ideas en <em className="accent-word text-accent">productos digitales</em> a medida.
+          {site.name} convierte ideas en <em className="accent-word text-accent">productos digitales</em> a medida.
         </>
       }
       sub="Diseñamos y construimos MVPs, software a medida y automatizaciones para emprendedores y empresas que necesitan algo que funcione de verdad."
