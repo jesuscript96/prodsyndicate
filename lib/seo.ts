@@ -45,14 +45,27 @@ export function buildMetadata(opts: BuildMetadataOptions): Metadata {
 
 type JsonLdObject = Record<string, unknown>;
 
+/** Identificador estable de la entidad: une Organization, WebSite, Service y Article en el grafo. */
+const ORGANIZATION_ID = absoluteUrl('/#organization');
+const WEBSITE_ID = absoluteUrl('/#website');
+
+/** Variantes del nombre de marca (búsquedas «automato», dominio automatoagency). */
+const BRAND_ALTERNATE_NAMES = ['Automato', 'Automato Agency'];
+
 export function organizationJsonLd(): JsonLdObject {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
     name: site.name,
+    alternateName: BRAND_ALTERNATE_NAMES,
     url: site.url,
     logo: absoluteUrl('/icon.svg'),
+    description: site.description,
     email: site.email,
+    founder: { '@type': 'Person', name: 'Jesús Valenzuela' },
+    areaServed: site.areaServed,
+    // Perfiles oficiales: se rellenan en site.config.ts (site.social) y entran aquí solos.
     sameAs: Object.values(site.social).filter(Boolean),
     contactPoint: [
       { '@type': 'ContactPoint', contactType: 'sales', email: site.email, availableLanguage: ['es'] },
@@ -64,9 +77,12 @@ export function websiteJsonLd(): JsonLdObject {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': WEBSITE_ID,
     name: site.name,
+    alternateName: BRAND_ALTERNATE_NAMES,
     url: site.url,
     inLanguage: 'es',
+    publisher: { '@id': ORGANIZATION_ID },
   };
 }
 
@@ -111,7 +127,7 @@ export function serviceJsonLd(opts: {
     url: absoluteUrl(opts.path),
     serviceType: opts.serviceType,
     areaServed: site.areaServed,
-    provider: { '@type': 'Organization', name: site.name, url: site.url },
+    provider: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: site.name, url: site.url },
   };
 }
 
@@ -138,7 +154,13 @@ export function articleJsonLd(opts: {
     author: opts.author
       ? { '@type': 'Person', name: opts.author }
       : { '@type': 'Organization', name: site.name },
-    publisher: { '@type': 'Organization', name: site.name, url: site.url, logo: absoluteUrl('/icon.svg') },
+    publisher: {
+      '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
+      name: site.name,
+      url: site.url,
+      logo: absoluteUrl('/icon.svg'),
+    },
     inLanguage: 'es',
   };
 }
