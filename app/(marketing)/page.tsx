@@ -20,7 +20,7 @@ import { DepthField } from '@/components/props/depth-field';
 
 /** SEO de la home (§6). El título ya incluye la marca: buildMetadata no añade sufijo. */
 export const metadata: Metadata = buildMetadata({
-  title: `Productos digitales a medida: MVPs, software e IA | ${site.name}`,
+  title: `${site.name} · Automatización con IA, software a medida y MVPs`,
   description: site.description,
   path: '/',
   image: '/og/poster-last.png',
